@@ -10,12 +10,27 @@ set(KF6_MIN_VERSION "6.30.0")
 set(KDE_COMPILERSETTINGS_LEVEL "6.0")
 
 find_package(ECM ${KF6_MIN_VERSION} REQUIRED NO_MODULE)
-set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH} )
+set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 include(KDEInstallDirs)
 include(KDECMakeSettings)
 include(KDECompilerSettings)
 include(GenerateExportHeader)
+
+find_package(KF6ImageFormats 6.34.0 CONFIG COMPONENTS JXL)
+set_package_properties(KF6ImageFormats PROPERTIES
+    DESCRIPTION "Provides support for additional image formats in Qt"
+    PURPOSE "Required to display JPEG XL wallpapers"
+    TYPE RUNTIME
+)
+
+find_package(LibJXL)
+set_package_properties(LibJXL PROPERTIES
+    DESCRIPTION "JPEG XL image format reference implementation"
+    URL "https://github.com/libjxl/libjxl"
+    PURPOSE "Required to display JPEG XL wallpapers"
+    TYPE RUNTIME
+)
 
 install(DIRECTORY Autumn DESTINATION ${KDE_INSTALL_WALLPAPERDIR})
 install(DIRECTORY BytheWater DESTINATION ${KDE_INSTALL_WALLPAPERDIR})
@@ -55,3 +70,5 @@ install(DIRECTORY Coast DESTINATION ${KDE_INSTALL_WALLPAPERDIR})
 install(DIRECTORY Orionids DESTINATION ${KDE_INSTALL_WALLPAPERDIR})
 install(DIRECTORY Sub-Arctic DESTINATION ${KDE_INSTALL_WALLPAPERDIR})
 install(DIRECTORY Waterfall DESTINATION ${KDE_INSTALL_WALLPAPERDIR})
+
+feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
