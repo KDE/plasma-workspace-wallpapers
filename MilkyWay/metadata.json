@@ -49,6 +49,7 @@
                 "Name[tr]": "ruvkr",
                 "Name[ug]": "ruvkr",
                 "Name[uk]": "ruvkr",
+                "Name[uz]": "ruvkr",
                 "Name[zh_CN]": "ruvkr",
                 "Name[zh_TW]": "ruvkr"
             }
@@ -102,6 +103,7 @@
         "Name[sv]": "Vintergatan",
         "Name[tr]": "Samanyolu",
         "Name[uk]": "Чумацький Шлях",
+        "Name[uz]": "Somon yöli",
         "Name[zh_CN]": "Milky Way 银河",
         "Name[zh_TW]": "銀河系"
     }
